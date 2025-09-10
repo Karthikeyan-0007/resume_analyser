@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Resume Analyzer - Skill Analysis</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0; padding: 0;
+      background: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1400&q=80') no-repeat center center fixed;
+      background-size: cover;
+      color: #333;
+    }
+    header {
+      background: rgba(30, 60, 114, 0.9);
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-family: 'Roboto', sans-serif;
+    }
+    header h1 { margin: 0; font-size: 2em; }
+    header p { margin: 5px 0 0; font-size: 1em; }
+
+    .analysis-container {
+      max-width: 800px;
+      margin: 50px auto;
+      background: rgba(255,255,255,0.95);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      backdrop-filter: blur(5px);
+    }
+
+    h2 { text-align: center; color: #1e3c72; font-size: 2em; margin-bottom: 15px; }
+
+    .section { background: #eef5ff; border-left: 5px solid #1e3c72; padding: 15px; margin: 15px 0; border-radius: 10px; }
+    .section h3 { margin: 0 0 8px 0; color: #1e3c72; }
+
+    ul { padding-left: 20px; }
+    li a { color: #3a7bd5; text-decoration: none; }
+    li a:hover { text-decoration: underline; }
+
+    button {
+      background: linear-gradient(45deg, #1e3c72, #3a7bd5);
+      color: white; border: none;
+      padding: 14px 28px; margin-top: 20px;
+      border-radius: 10px; cursor: pointer; font-size: 1em;
+      transition: background 0.3s ease, transform 0.2s ease;
+      display: block; margin-left: auto; margin-right: auto;
+    }
+    button:hover {
+      background: linear-gradient(45deg, #3a7bd5, #1e3c72);
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Resume Analyzer</h1>
+    <p>Your skill analysis results</p>
+  </header>
+
+  <div class="analysis-container">
+    <h2>Skill & Career Analysis</h2>
+
+    <div id="analysisResults"></div>
+
+    <!-- Finish button goes back to landing page -->
+    <button onclick="goToLanding()">Finish</button>
+  </div>
+
+  <script>
+    // Load data from sessionStorage
+    const candidateType = sessionStorage.getItem('candidateType') || 'fresher';
+    const tech = sessionStorage.getItem('tech') || 'AI';
+    const role = sessionStorage.getItem('role') || 'N/A';
+    const cert = sessionStorage.getItem('certifications') || 'None';
+    const experience = sessionStorage.getItem('experience') || '0';
+    const projects = sessionStorage.getItem('projects') || 'None';
+
+    const techCourses = {
+      "AI": [
+        "Intro to AI - https://www.coursera.org/learn/ai",
+        "Deep Learning Specialization - https://www.coursera.org/specializations/deep-learning"
+      ],
+      "WebDev": [
+        "React for Beginners - https://www.udemy.com/course/react-the-complete-guide/",
+        "Node.js Crash Course - https://www.udemy.com/course/nodejs-the-complete-guide/"
+      ],
+      "DataScience": [
+        "Python for Data Science - https://www.coursera.org/learn/python-data-science",
+        "Machine Learning Basics - https://www.coursera.org/learn/machine-learning"
+      ],
+      "Cloud": [
+        "AWS Essentials - https://www.aws.training",
+        "Docker Fundamentals - https://www.udemy.com/course/docker-mastery/"
+      ],
+      "CyberSec": [
+        "Ethical Hacking 101 - https://www.udemy.com/course/ethical-hacking/",
+        "Cybersecurity Fundamentals - https://www.coursera.org/learn/intro-cyber-security"
+      ]
+    };
+
+    function displayAnalysis() {
+      const container = document.getElementById('analysisResults');
+      let html = '';
+
+      html += `<div class="section"><h3>Candidate Type:</h3><p>${candidateType.charAt(0).toUpperCase() + candidateType.slice(1)}</p></div>`;
+      html += `<div class="section"><h3>Selected Technology:</h3><p>${tech}</p></div>`;
+      html += `<div class="section"><h3>Preferred Role:</h3><p>${role}</p></div>`;
+      html += `<div class="section"><h3>Certifications:</h3><p>${cert}</p></div>`;
+
+      if(candidateType === 'experienced') {
+        html += `<div class="section"><h3>Years of Experience:</h3><p>${experience} years</p></div>`;
+        html += `<div class="section"><h3>Projects:</h3><p>${projects}</p></div>`;
+      } else {
+        html += `<div class="section"><h3>Experience:</h3><p>No prior work experience</p></div>`;
+      }
+
+      // Recommended Courses
+      html += `<div class="section"><h3>Recommended Courses:</h3><ul>`;
+      techCourses[tech].forEach(course => {
+        const parts = course.split(' - ');
+        html += `<li><a href="${parts[1]}" target="_blank">${parts[0]}</a></li>`;
+      });
+      html += `</ul></div>`;
+
+      container.innerHTML = html;
+    }
+
+    function goToLanding() {
+      // Redirect back to Page 1
+      window.location.href = "page1.html";
+    }
+
+    displayAnalysis();
+  </script>
+</body>
+</html>
